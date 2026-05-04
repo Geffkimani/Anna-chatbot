@@ -6,7 +6,18 @@ import OpenAI from "openai";
 dotenv.config();
 
 const app = express();
-app.use(cors());
+//app.use(cors());
+app.use(
+  cors({
+    origin: [
+      "http://localhost:5173",
+      "https://anna-chatbot-mu.vercel.app"
+    ],
+    methods: ["GET", "POST"],
+    credentials: true,
+  })
+);
+
 app.use(express.json());
 
 const client = new OpenAI({
